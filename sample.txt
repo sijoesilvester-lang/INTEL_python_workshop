@@ -1,0 +1,52 @@
+import sys
+from PyQt6.QtWidgets import (
+    QApplication, QWidget, QLabel, QLineEdit,
+    QPushButton, QVBoxLayout, QMessageBox
+)
+
+class RegistrationWindow(QWidget):
+
+    def __init__(self):
+        super().__init__()
+
+        self.setWindowTitle("Student Registration")
+        self.setGeometry(100, 100, 350, 250)
+
+        self.name_input = QLineEdit()
+        self.name_input.setPlaceholderText("Enter your name")
+
+        self.email_input = QLineEdit()
+        self.email_input.setPlaceholderText("Enter your email")
+
+        self.submit_button = QPushButton("Submit")
+        self.submit_button.clicked.connect(self.submit_form)
+
+        layout = QVBoxLayout()
+        layout.addWidget(QLabel("Name"))
+        layout.addWidget(self.name_input)
+        layout.addWidget(QLabel("Email"))
+        layout.addWidget(self.email_input)
+        layout.addWidget(self.submit_button)
+
+        self.setLayout(layout)
+
+    def submit_form(self):
+        name = self.name_input.text().strip()
+        email = self.email_input.text().strip()
+
+        if not name or not email:
+            QMessageBox.warning(
+                self, "Validation", "Enter both name and email"
+            )
+            return
+
+        QMessageBox.information(
+            self, "Registration",
+            "Registration submitted for " + name
+        )
+
+app = QApplication(sys.argv)
+window = RegistrationWindow()
+window.show()
+sys.exit(app.exec())
+
